@@ -1,444 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>دروس الصف الخامس | الأستاذ خليل البلوشي</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-
-    :root{
-      --primary:#10b981;
-      --secondary:#6366f1;
-      --accent:#f59e0b;
-      --dark:#0f172a;
-      --darker:#020617;
-      --light:#f8fafc;
-      --glass:rgba(255,255,255,.75);
-      --glass-dark:rgba(15,23,42,.05);
-    }
-
-    body{
-      font-family:"Baloo Bhaijaan 2",sans-serif;
-      background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);
-      color:var(--light);
-      min-height:100vh;
-      padding:0;
-      overflow-x:hidden;
-      position:relative;
-    }
-
-    body::before{
-      content:"";
-      position:fixed;
-      top:0;
-      left:0;
-      right:0;
-      bottom:0;
-      background:
-        radial-gradient(circle at 20% 30%,rgba(16,185,129,.15),transparent 50%),
-        radial-gradient(circle at 80% 70%,rgba(99,102,241,.15),transparent 50%),
-        radial-gradient(circle at 50% 50%,rgba(245,158,11,.08),transparent 60%);
-      pointer-events:none;
-      z-index:0;
-    }
-
-    .container{
-      max-width:1400px;
-      margin:auto;
-      padding:20px;
-      position:relative;
-      z-index:1;
-    }
-
-    /* ===== Header ===== */
-    header{
-      text-align:center;
-      padding:80px 20px 60px;
-      position:relative;
-      margin-bottom:50px;
-    }
-
-    header::after{
-      content:"";
-      position:absolute;
-      bottom:0;
-      left:50%;
-      transform:translateX(-50%);
-      width:120px;
-      height:4px;
-      background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
-      border-radius:10px;
-      box-shadow:0 0 20px rgba(16,185,129,.5);
-    }
-
-    .header-badge{
-      display:inline-block;
-      background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(99,102,241,.2));
-      border:1px solid rgba(16,185,129,.3);
-      padding:8px 20px;
-      border-radius:50px;
-      font-size:14px;
-      font-weight:600;
-      margin-bottom:20px;
-      color:var(--primary);
-      backdrop-filter:blur(10px);
-    }
-
-    header h1{
-      font-size:3.5em;
-      font-weight:800;
-      background:linear-gradient(135deg,#10b981,#6366f1,#f59e0b);
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-      margin-bottom:18px;
-      line-height:1.2;
-      animation:glow 3s ease-in-out infinite;
-    }
-
-    @keyframes glow{
-      0%,100%{filter:drop-shadow(0 0 20px rgba(16,185,129,.4))}
-      50%{filter:drop-shadow(0 0 35px rgba(99,102,241,.6))}
-    }
-
-    header p{
-      font-size:1.3em;
-      color:rgba(248,250,252,.7);
-      font-weight:500;
-      max-width:600px;
-      margin:auto;
-    }
-
-    /* ===== Admin Icon ===== */
-    .admin-icon{
-      position:fixed;
-      top:30px;
-      left:30px;
-      width:56px;
-      height:56px;
-      border-radius:50%;
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#fff;
-      text-decoration:none;
-      box-shadow:0 10px 30px rgba(16,185,129,.4);
-      z-index:1000;
-      transition:.4s cubic-bezier(.34,1.56,.64,1);
-      font-size:20px;
-    }
-
-    .admin-icon:hover{
-      transform:scale(1.15) rotate(360deg);
-      box-shadow:0 15px 40px rgba(99,102,241,.6);
-    }
-
-    /* ===== Filters ===== */
-    .filters{
-      display:flex;
-      justify-content:center;
-      gap:16px;
-      margin-bottom:50px;
-      flex-wrap:wrap;
-    }
-
-    .filter-btn{
-      padding:14px 32px;
-      border-radius:50px;
-      border:2px solid rgba(248,250,252,.15);
-      background:rgba(15,23,42,.6);
-      backdrop-filter:blur(10px);
-      font-weight:700;
-      cursor:pointer;
-      transition:.3s cubic-bezier(.34,1.56,.64,1);
-      color:rgba(248,250,252,.8);
-      font-size:15px;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .filter-btn::before{
-      content:"";
-      position:absolute;
-      top:50%;
-      left:50%;
-      width:0;
-      height:0;
-      border-radius:50%;
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
-      transform:translate(-50%,-50%);
-      transition:.5s;
-      z-index:-1;
-    }
-
-    .filter-btn:hover::before{
-      width:300px;
-      height:300px;
-    }
-
-    .filter-btn:hover{
-      transform:translateY(-3px);
-      border-color:var(--primary);
-      color:#fff;
-      box-shadow:0 10px 25px rgba(16,185,129,.3);
-    }
-
-    .filter-btn.active{
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
-      color:#fff;
-      border-color:transparent;
-      box-shadow:0 10px 30px rgba(16,185,129,.5);
-      transform:scale(1.05);
-    }
-
-    /* ===== Lessons Grid ===== */
-    .lessons-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-      gap:30px;
-      padding:0 10px;
-    }
-
-    .lesson-card{
-      background:rgba(15,23,42,.7);
-      backdrop-filter:blur(15px);
-      border-radius:24px;
-      padding:28px;
-      display:flex;
-      flex-direction:column;
-      box-shadow:0 15px 40px rgba(0,0,0,.3);
-      border:1px solid rgba(248,250,252,.1);
-      transition:.4s cubic-bezier(.34,1.56,.64,1);
-      position:relative;
-      overflow:hidden;
-      animation:fadeUp .6s ease both;
-    }
-
-    .lesson-card::before{
-      content:"";
-      position:absolute;
-      top:-50%;
-      right:-50%;
-      width:200%;
-      height:200%;
-      background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);
-      opacity:0;
-      transition:.5s;
-    }
-
-    .lesson-card:hover::before{
-      opacity:1;
-      animation:rotate 8s linear infinite;
-    }
-
-    @keyframes rotate{
-      to{transform:rotate(360deg)}
-    }
-
-    .lesson-card:hover{
-      transform:translateY(-10px) scale(1.02);
-      box-shadow:0 25px 60px rgba(16,185,129,.4);
-      border-color:rgba(16,185,129,.4);
-    }
-
-    .badge{
-      font-size:13px;
-      font-weight:800;
-      padding:8px 18px;
-      border-radius:50px;
-      margin-bottom:18px;
-      width:fit-content;
-      color:#fff;
-      position:relative;
-      z-index:1;
-      box-shadow:0 5px 15px rgba(0,0,0,.2);
-    }
-
-    .sem1{
-      background:linear-gradient(135deg,#10b981,#059669);
-    }
-
-    .sem2{
-      background:linear-gradient(135deg,#6366f1,#4f46e5);
-    }
-
-    .lesson-title{
-      font-size:1.3em;
-      font-weight:700;
-      margin-bottom:14px;
-      line-height:1.5;
-      color:#fff;
-      position:relative;
-      z-index:1;
-    }
-
-    .meta{
-      font-size:14px;
-      color:rgba(248,250,252,.6);
-      margin-bottom:24px;
-      display:flex;
-      align-items:center;
-      gap:8px;
-      position:relative;
-      z-index:1;
-    }
-
-    .btn-lesson{
-      margin-top:auto;
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
-      border:none;
-      border-radius:16px;
-      padding:16px 24px;
-      font-weight:700;
-      color:#fff;
-      text-decoration:none;
-      text-align:center;
-      transition:.3s;
-      position:relative;
-      z-index:1;
-      font-size:15px;
-      box-shadow:0 8px 20px rgba(16,185,129,.3);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-    }
-
-    .btn-lesson:hover{
-      transform:scale(1.05);
-      box-shadow:0 12px 30px rgba(16,185,129,.5);
-      background:linear-gradient(135deg,var(--secondary),var(--primary));
-    }
-
-    .loading,.empty{
-      grid-column:1/-1;
-      text-align:center;
-      color:rgba(248,250,252,.6);
-      padding:100px 20px;
-      font-size:1.3em;
-      font-weight:600;
-    }
-
-    footer{
-      margin-top:80px;
-      text-align:center;
-      color:rgba(248,250,252,.5);
-      font-size:15px;
-      padding:30px;
-      border-top:1px solid rgba(248,250,252,.1);
-    }
-
-    @keyframes fadeUp{
-      from{opacity:0;transform:translateY(30px)}
-      to{opacity:1;transform:none}
-    }
-
-    @media(max-width:768px){
-      header h1{font-size:2.5em}
-      .lessons-grid{grid-template-columns:1fr;gap:20px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دليل دروس ومراجعات وتدريبات اللغة العربية للصف الخامس الأساسي في سلطنة عمان، إعداد الأستاذ خليل البلوشي.">
+<meta name="theme-color" content="#145b50">
+<title>دليل دروس الصف الخامس | الأستاذ خليل البلوشي</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--bg:#f5f7f4;--card:#fff;--ink:#18332e;--muted:#52675f;--line:#dbe5df;--brand:#145b50;--soft:#e5f1eb;--alt:#eaeaf8;--alt-ink:#493b83;--shadow:0 3px 16px #143a2910;--gold:#f1d59e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101e1d;--card:#192c29;--ink:#ecf6f1;--muted:#b3c9c0;--line:#38514a;--brand:#a0e0cc;--soft:#243d36;--alt:#34304c;--alt-ink:#d8ccff;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8;font-size:16px}
+button,input,select{font:inherit;color:inherit} button,a,input,select{-webkit-tap-highlight-color:transparent} a{color:inherit;text-decoration:none} button{cursor:pointer} button:disabled{opacity:.6;cursor:wait} :focus-visible{outline:3px solid #e0a030;outline-offset:3px} [hidden]{display:none!important}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto} .top{background:var(--card);border-bottom:1px solid var(--line)} .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#145b50;color:white;font-size:23px}.brand small{display:block;color:var(--muted);font-size:.73em;font-weight:400}
+.top-actions,.actions,.tabs,.tools,.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:700;line-height:1.5;text-align:center}.btn:hover{background:var(--soft)} .primary{background:#145b50;color:#fff;border-color:#145b50}.primary:hover{background:#0d473f}.btn[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:var(--brand)}
+.hero{margin-top:25px;background:#145b50;color:white;border-radius:22px;padding:clamp(20px,5vw,48px);position:relative;overflow:hidden;display:flex;align-items:center;gap:25px;justify-content:space-between}.hero-text{position:relative;z-index:1;max-width:730px}.eyebrow{color:#f1d59e;font-size:.85em;font-weight:700;letter-spacing:.02em}.hero h1{font-size:clamp(1.7rem,4.2vw,3.1rem);line-height:1.45;margin:8px 0}.hero p{margin:8px 0 18px;color:#e0f1eb;max-width:650px}.hero-decoration{flex-shrink:0;display:grid;place-items:center;width:clamp(90px,16vw,175px);aspect-ratio:1;border:1px solid #ffffff55;border-radius:30%;background:#ffffff0e;color:#f1d59e;font-size:clamp(44px,7vw,82px);font-weight:700;transform:rotate(-7deg)}.stats span{background:#ffffff18;padding:5px 12px;border-radius:9px;font-size:.86em;white-space:nowrap}
+.controls{margin-top:22px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.search-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.search{flex:1 1 300px;min-width:0;position:relative}.search input{width:100%;min-height:49px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}.search input::placeholder{color:var(--muted)}.search-row select{flex:0 1 auto;min-height:49px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.tabs{margin-top:13px}.tabs .btn{font-size:.87em}.separator{height:24px;width:1px;background:var(--line)}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px;flex-wrap:wrap}.headline h2{margin:0;font-size:1.25em}.meta,.status{color:var(--muted);font-size:.86em}.status{margin:10px 0;min-height:1.6em}.status.error{color:#ba492d}:root[data-theme=dark] .status.error{color:#ffb9a5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:13px}.lesson{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}.lesson-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.badge{background:var(--soft);color:var(--brand);padding:4px 10px;border-radius:7px;font-size:.79em;font-weight:700}.badge.second{background:var(--alt);color:var(--alt-ink)}.badge.unknown{background:var(--bg);color:var(--muted)}.favorite{font-size:22px;padding:5px 12px;line-height:1}.favorite[aria-pressed=true]{color:#9b6800;background:#fff2cd;border-color:#d8b35c}.lesson h3{font-size:1.12em;line-height:1.65;margin:11px 0 7px;overflow-wrap:anywhere}.lesson .meta{margin-bottom:16px;overflow-wrap:anywhere}.actions{margin-top:auto;align-items:stretch}.actions .primary{flex:1 1 110px}.actions .btn:not(.primary){font-size:.85em}.opened{display:block;font-size:.79em;color:var(--muted);margin-top:8px}.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;text-align:center;padding:36px 12px;color:var(--muted)}.empty strong{display:block;font-size:1.1em;color:var(--ink);margin-bottom:5px}.more{text-align:center;margin:22px 0}.footer{border-top:1px solid var(--line);color:var(--muted);padding:22px 0;text-align:center;margin-top:35px;font-size:.85em}.footer a{text-decoration:underline}.skip{position:absolute;top:-100px;z-index:5;background:var(--card);padding:12px}.skip:focus{top:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:#18332e;color:#fff;border-radius:12px;padding:11px 16px;z-index:10;box-shadow:0 3px 16px #0002}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.top .wrap{min-height:60px}.top-actions{gap:5px}.top-actions .btn{font-size:.78em;padding:7px 9px}.hero{margin-top:14px;border-radius:16px}.hero-decoration{display:none}.controls{padding:12px}.search-row select{flex:1 1 auto}.tabs{gap:6px}.tabs .btn{padding:7px 10px}.separator{display:none}.grid{gap:10px}}
+@media print{.top-actions,.controls,.hero-decoration,.favorite,.actions,.more,.status,.toast,.skip{display:none!important}body{background:white;color:black;font-size:12px}.hero{background:white;color:black;padding:10px;border:1px solid #aaa}.hero p,.eyebrow,.stats span{color:black}.grid{display:block}.lesson{break-inside:avoid;box-shadow:none;margin-bottom:8px}.lesson h3{margin:3px 0}.footer{margin-top:12px}}
+</style>
 </head>
-
 <body>
-  <div class="container">
-
-    <a href="admin.html" class="admin-icon" title="لوحة التحكم">
-      <i class="fas fa-user-graduate"></i>
-    </a>
-
-    <header>
-      <div class="header-badge">📚 منصة تعليمية متميزة</div>
-      <h1>دروس الصف الخامس</h1>
-      <p>كل المواضيع التي تنشر في مدونة الأستاذ خليل البلوشي ستجدها هنا</p>
-    </header>
-
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterLessons('all',this)">
-        <i class="fas fa-th"></i> الكل
-      </button>
-      <button class="filter-btn" onclick="filterLessons('1',this)">
-        <i class="fas fa-book"></i> الفصل الأول
-      </button>
-      <button class="filter-btn" onclick="filterLessons('2',this)">
-        <i class="fas fa-book-open"></i> الفصل الثاني
-      </button>
-    </div>
-
-    <div id="lessonsContainer" class="lessons-grid">
-      <div class="loading">
-        <i class="fas fa-spinner fa-spin" style="font-size:2em;margin-bottom:15px"></i>
-        <br>جاري تحميل الدروس...
-      </div>
-    </div>
-
-    <footer>
-      <i class="fas fa-heart" style="color:#f59e0b"></i>
-      © <span id="year"></span> الأستاذ خليل البلوشي
-    </footer>
-
-  </div>
-
-  <script>
-    const API="https://script.google.com/macros/s/AKfycbxuf794HZmIMIjofGEunan_GRJNH6Npn_fHcZsMZShss90Z4ilPRwpQjRVUGJd2fOSqnw/exec";
-    let allLessons=[];
-    document.getElementById("year").textContent=new Date().getFullYear();
-
-    function loadLessons(){
-      fetch(API,{method:"POST",body:JSON.stringify({action:"getPublic"})})
-      .then(r=>r.json())
-      .then(data=>{
-        // عكس الترتيب ليكون من الأحدث إلى الأقدم
-        allLessons=data.reverse();
-        render(allLessons);
-      });
-    }
-
-    function render(arr){
-      const c=document.getElementById("lessonsContainer");
-      c.innerHTML="";
-      if(!arr.length){
-        c.innerHTML='<div class="empty"><i class="fas fa-inbox" style="font-size:3em;margin-bottom:15px;opacity:.5"></i><br>لا توجد دروس حالياً</div>';
-        return;
-      }
-      arr.forEach((l,i)=>{
-        const d=document.createElement("div");
-        d.className="lesson-card";
-        d.style.animationDelay=`${i*.1}s`;
-        d.innerHTML=`
-          <span class="badge ${l.semester==="1"?"sem1":"sem2"}">
-            <i class="fas fa-bookmark"></i>
-            ${l.semester==="1"?"الفصل الأول":"الفصل الثاني"}
-          </span>
-          <div class="lesson-title">${l.title}</div>
-          <div class="meta">
-            <i class="fas fa-user-circle"></i>
-            ${l.author||""}
-          </div>
-          <a class="btn-lesson" target="_blank" href="${l.url}">
-            انتقل للموضوع
-            <i class="fas fa-arrow-left"></i>
-          </a>
-        `;
-        c.appendChild(d);
-      });
-    }
-
-    function filterLessons(f,el){
-      document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-      el.classList.add("active");
-      // الحفاظ على الترتيب من الأحدث للأقدم عند الفلترة
-      const filtered = f==="all" ? allLessons : allLessons.filter(l=>l.semester===f);
-      render(filtered);
-    }
-
-    loadLessons();
-  </script>
+<a class="skip" href="#library">انتقل إلى الدروس</a>
+<nav class="top" aria-label="التنقل الرئيسي"><div class="wrap">
+<a class="brand" href="./index.html"><span class="mark" aria-hidden="true">ض</span><span>لغتي الجميلة<small>الصف الخامس الأساسي</small></span></a>
+<div class="top-actions"><button id="theme" class="btn" type="button" aria-pressed="false">☾ الوضع الليلي</button><a class="btn" href="admin.html">لوحة الإدارة</a></div>
+</div></nav>
+<main class="wrap" id="library">
+<section class="hero"><div class="hero-text"><span class="eyebrow">اللغة العربية • سلطنة عُمان</span><h1>دليل دروس الصف الخامس</h1><p>تعلّم، راجع، وتدرّب في أي وقت. تجد هنا الموضوعات المنشورة في مدونة الأستاذ خليل البلوشي، مرتبة لتصل إلى ما تحتاجه بسهولة.</p><div class="stats" aria-label="إحصاءات الدروس"><span id="total">الدروس —</span><span id="firstCount">الفصل الأول —</span><span id="secondCount">الفصل الثاني —</span></div></div><div class="hero-decoration" aria-hidden="true">أب</div></section>
+<section class="controls" aria-label="البحث والتصفية">
+<div class="search-row"><div class="search"><label for="search" class="sr-only">ابحث عن درس</label><input id="search" type="search" placeholder="ابحث باسم الدرس أو الموضوع…" autocomplete="off"></div><label class="sr-only" for="sort">ترتيب الدروس</label><select id="sort"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option><option value="az">أبجديًا</option></select><button class="btn" id="refresh" type="button">↻ تحديث</button></div>
+<div class="tabs" role="group" aria-label="الفصل الدراسي"><button class="btn" data-sem="all" aria-pressed="true">الكل</button><button class="btn" data-sem="1" aria-pressed="false">الفصل الأول</button><button class="btn" data-sem="2" aria-pressed="false">الفصل الثاني</button><span class="separator" aria-hidden="true"></span><button class="btn" id="favFilter" aria-pressed="false">☆ المفضلة</button><button class="btn" id="recentFilter" aria-pressed="false">آخر ما فتحته</button></div>
+</section>
+<div class="headline"><h2>الموضوعات التعليمية</h2><span id="resultCount" class="meta" aria-live="polite"></span></div>
+<div id="status" class="status" role="status">جاري تحميل الدروس…</div>
+<div id="lessons" class="grid" aria-busy="true"></div>
+<div class="more"><button class="btn" id="more" hidden>عرض المزيد من الدروس</button></div>
+<noscript>يرجى تفعيل JavaScript لعرض الدروس من قاعدة البيانات.</noscript>
+</main>
+<footer class="footer"><div class="wrap">© <span id="year"></span> الأستاذ خليل البلوشي · <a href="https://omk811.blogspot.com/" target="_blank" rel="noopener noreferrer">زيارة المدونة</a><br>تُحفظ المفضلة وسجل الفتح على جهازك فقط.</div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const API="https://script.google.com/macros/s/AKfycbxuf794HZmIMIjofGEunan_GRJNH6Npn_fHcZsMZShss90Z4ilPRwpQjRVUGJd2fOSqnw/exec";
+const $=id=>document.getElementById(id), cacheKey='k-public-v2', favKey='k-favorites-v2', recentKey='k-recent-v2', themeKey='k-theme-v2';
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const norm=s=>String(s??'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+function safeUrl(v){try{const u=new URL(String(v));return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
+function normalize(data){if(!Array.isArray(data))throw Error('Invalid response');return data.filter(x=>x&&typeof x==='object'&&String(x.status??'').toUpperCase()!=='DELETED').map(l=>({title:String(l.title??'').trim(),url:safeUrl(l.url),author:String(l.author??'').trim(),semester:String(l.semester??'').trim(),id:String(l.id??'')})).filter(l=>l.title&&l.url).map(l=>({...l,key:l.id?'id:'+l.id:'url:'+l.url})).reverse()}
+let rows=[],sem='all',view='all',limit=18,ready=false,loading=false,toastTimer;
+const keys=read(favKey,[]), history=read(recentKey,[]);let favs=new Set(Array.isArray(keys)?keys:[]),recent=Array.isArray(history)?history:[];
+function element(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function message(txt){$('toast').textContent=txt;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function updateStats(){ $('total').textContent='الدروس: '+rows.length;$('firstCount').textContent='الفصل الأول: '+rows.filter(x=>x.semester==='1').length;$('secondCount').textContent='الفصل الثاني: '+rows.filter(x=>x.semester==='2').length}
+function updateFilters(){document.querySelectorAll('[data-sem]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sem===sem)));$('favFilter').setAttribute('aria-pressed',String(view==='fav'));$('recentFilter').setAttribute('aria-pressed',String(view==='recent'))}
+function openLesson(l){recent=[l.key,...recent.filter(k=>k!==l.key)].slice(0,100);write(recentKey,recent);if(view==='recent')render();else{const label=document.querySelectorAll('.opened');document.querySelectorAll('.lesson').forEach((card,i)=>{if(card.dataset.key===l.key&&label[i])label[i].textContent='سبق فتح هذا الموضوع'})}}
+async function share(l){try{if(navigator.share){await navigator.share({title:l.title,url:l.url});return}if(navigator.clipboard){await navigator.clipboard.writeText(l.url);message('تم نسخ رابط الموضوع');return}}catch(e){if(e.name==='AbortError')return}window.prompt('انسخ رابط الموضوع:',l.url)}
+function card(l){const c=element('article','lesson'),top=element('div','lesson-top');c.dataset.key=l.key;
+const badge=element('span','badge '+(l.semester==='1'?'':l.semester==='2'?'second':'unknown'),l.semester==='1'?'الفصل الأول':l.semester==='2'?'الفصل الثاني':'موضوع تعليمي');
+const star=element('button','btn favorite',favs.has(l.key)?'★':'☆');star.type='button';star.setAttribute('aria-label','المفضلة: '+l.title);star.setAttribute('aria-pressed',String(favs.has(l.key)));star.addEventListener('click',()=>{if(favs.has(l.key)){favs.delete(l.key);message('أُزيل من المفضلة')}else{favs.add(l.key);message('أُضيف إلى المفضلة')}if(!write(favKey,[...favs]))message('تعذر حفظ المفضلة بعد إغلاق الصفحة');if(view==='fav')render();else{star.textContent=favs.has(l.key)?'★':'☆';star.setAttribute('aria-pressed',String(favs.has(l.key)))}});top.append(badge,star);
+const actions=element('div','actions'),a=element('a','btn primary','افتح الموضوع ←');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',()=>openLesson(l));
+const copy=element('button','btn','مشاركة');copy.type='button';copy.addEventListener('click',()=>share(l));actions.append(a,copy);c.append(top,element('h3','',l.title),element('div','meta',l.author||'الأستاذ خليل البلوشي'),actions,element('span','opened',recent.includes(l.key)?'سبق فتح هذا الموضوع':''));return c}
+function render(){if(!ready)return;const q=norm($('search').value).split(/\s+/).filter(Boolean);let result=rows.filter(l=>(sem==='all'||l.semester===sem)&&(view!=='fav'||favs.has(l.key))&&(view!=='recent'||recent.includes(l.key))&&q.every(t=>norm(l.title+' '+l.author).includes(t)));
+if(view==='recent'&&$('sort').value==='new')result.sort((a,b)=>recent.indexOf(a.key)-recent.indexOf(b.key));else if($('sort').value==='old')result.reverse();else if($('sort').value==='az')result.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
+$('resultCount').textContent='عرض '+Math.min(limit,result.length)+' من '+result.length;const frag=document.createDocumentFragment();if(!result.length){const e=element('div','empty');e.append(element('strong','',view==='fav'?'لا توجد موضوعات في المفضلة المطابقة':view==='recent'?'لا توجد موضوعات مفتوحة مطابقة':'لا توجد موضوعات مطابقة'),element('span','','جرّب تغيير البحث أو اختيار فصل آخر.'));frag.append(e)}else result.slice(0,limit).forEach(l=>frag.append(card(l)));$('lessons').replaceChildren(frag);$('more').hidden=result.length<=limit;updateFilters()}
+function change(){limit=18;updateFilters();render()}
+function setStatus(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error)}
+function cached(){const c=read(cacheKey,null);if(c&&Array.isArray(c.rows)&&Date.now()-c.time<86400000){try{rows=normalize(c.rows.slice().reverse());ready=true;updateStats();render();return true}catch{}}return false}
+async function load(){if(loading)return;loading=true;$('refresh').disabled=true;$('lessons').setAttribute('aria-busy','true');setStatus(ready?'جاري التحقق من أحدث الدروس…':'جاري تحميل الدروس…');const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'getPublic'}),signal:ctrl.signal});if(!r.ok)throw Error('HTTP');rows=normalize(await r.json());ready=true;write(cacheKey,{rows,time:Date.now()});updateStats();render();setStatus('تم تحديث القائمة بنجاح.')}catch{setStatus(ready?'تعذر الاتصال. تظهر آخر قائمة محفوظة؛ اضغط تحديث لإعادة المحاولة.':'تعذر تحميل الدروس. تحقق من الاتصال ثم اضغط تحديث.',true)}finally{clearTimeout(timer);loading=false;$('refresh').disabled=false;$('lessons').setAttribute('aria-busy','false')}}
+document.querySelectorAll('[data-sem]').forEach(b=>b.addEventListener('click',()=>{sem=b.dataset.sem;change()}));$('favFilter').addEventListener('click',()=>{view=view==='fav'?'all':'fav';change()});$('recentFilter').addEventListener('click',()=>{view=view==='recent'?'all':'recent';change()});$('search').addEventListener('input',change);$('sort').addEventListener('change',change);$('refresh').addEventListener('click',load);$('more').addEventListener('click',()=>{limit+=18;render()});
+function applyTheme(v){document.documentElement.dataset.theme=v;$('theme').setAttribute('aria-pressed',String(v==='dark'));$('theme').textContent=v==='dark'?'☀ الوضع النهاري':'☾ الوضع الليلي'}applyTheme(read(themeKey,'light')==='dark'?'dark':'light');$('theme').addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(v);write(themeKey,v)});
+$('year').textContent=new Date().getFullYear();cached();load();window.addEventListener('pageshow',e=>{if(e.persisted)load()});window.addEventListener('storage',e=>{if(e.key===cacheKey&&e.newValue===null)load()});
+</script>
 </body>
 </html>
